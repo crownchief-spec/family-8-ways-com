@@ -5,7 +5,7 @@
   "version": "2.0.0",
   "description": "小巴老師親子寫真｜純靜態 HTML（Markdown 建置）",
   "scripts": {
-    "build": "node scripts/build.mjs && node scripts/build-hub.mjs prepare && node scripts/build-family-migration.mjs && node scripts/build-hub.mjs pages && node scripts/build-ski-content.mjs && node scripts/build-brand.mjs && node scripts/finalize-seo.mjs && node scripts/audit-seo.mjs --write --check && node scripts/package-public.mjs && node scripts/seo-static-finalize.mjs",
+    "build": "node scripts/build.mjs && node scripts/build-hub.mjs prepare && node scripts/build-family-migration.mjs && node scripts/build-hub.mjs pages && node scripts/build-ski-content.mjs && node scripts/build-brand.mjs && node scripts/build-facebook-stories.mjs --root-output && node scripts/finalize-seo.mjs && node scripts/audit-seo.mjs --write --check && node scripts/package-public.mjs && node scripts/seo-static-finalize.mjs && node scripts/build-facebook-stories.mjs",
     "migrate:family": "node scripts/migrate-family-from-wix.mjs",
     "check:family": "node scripts/check-family-migration.mjs",
     "import:family": "node scripts/import-family-pages.mjs",
@@ -13,7 +13,8 @@
     "preview": "npx --yes serve dist",
     "audit:seo": "node scripts/audit-seo.mjs --write --check",
     "check:brand": "python3 scripts/check-brand.py",
-    "check:seo": "python3 scripts/audit-static-seo.py"
+    "check:seo": "python3 scripts/audit-static-seo.py",
+    "build:facebook-stories": "node scripts/build-facebook-stories.mjs"
   },
   "dependencies": {
     "gray-matter": "^4.0.3",

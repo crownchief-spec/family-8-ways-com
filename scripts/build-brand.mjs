@@ -33,7 +33,7 @@ const catById=id=>cfg.categories.find(c=>c.id===id);
 const promoted=works.filter(w=>w.promotion!=='quiet');
 const heroWork=works.find(w=>w.slug===cfg.heroSlug)||promoted[0];
 const hero=heroWork.photos[cfg.heroPhoto??0]||heroWork.cover;
-const nav=[['/works/','作品案例'],['/categories/','拍攝分類'],['/videos/','影片作品'],['/articles/','拍攝指南'],['/about/','關於小巴']];
+const nav=[['/stories/','親子攝影故事'],['/works/','作品案例'],['/categories/','拍攝分類'],['/videos/','影片作品'],['/articles/','拍攝指南'],['/about/','關於小巴']];
 const navHtml=nav.map(([u,t])=>`<a href="${u}">${t}</a>`).join('');
 const org={'@type':'ProfessionalService','@id':BASE+'/#studio',name:cfg.brand,legalName:profile.company,taxID:profile.taxId,url:BASE,telephone:'+886911252302',email:'crownchief@gmail.com',founder:{'@type':'Person',name:'小巴老師 Benson Chen'},sameAs:['https://www.8-ways.com/','https://www.instagram.com/travel.photo.tw/','https://www.facebook.com/benson.tw']};
 function inline(x){return E(x).replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+|\/[^\s)]+)\)/g,'<a href="$2">$1</a>').replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>')}
