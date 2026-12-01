@@ -18,7 +18,7 @@ function enqueue(ref,from){
  let rel=relative(R,f),top=rel.split('/')[0];if(exclude.has(top))return;
  if(existsSync(f)&&statSync(f).isFile()&&!/\.(?:md|nef|mov|zip|sqlite|toml)$/i.test(f))pending.push(f);
 }
-while(pending.length){let f=pending.pop();if(copied.has(f))continue;copied.add(f);let to=join(D,relative(R,f));mkdirSync(dirname(to),{recursive:true});cpSync(f,to);
+while(pending.length){let f=pending.pop();if(relative(R,f)==='assets/data/review-evidence.json')continue;if(copied.has(f))continue;copied.add(f);let to=join(D,relative(R,f));mkdirSync(dirname(to),{recursive:true});cpSync(f,to);
  if(/\.(?:html|css|js|mjs)$/.test(f)){
   let s=readFileSync(f,'utf8');for(let m of s.matchAll(/(?:src|href|poster)=["']([^"']+)["']/g))enqueue(m[1],f);
   for(let m of s.matchAll(/srcset=["']([^"']+)["']/g))for(let x of m[1].split(','))enqueue(x.trim().split(/\s+/)[0],f);
