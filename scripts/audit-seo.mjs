@@ -91,7 +91,7 @@ function md(value) {
 }
 
 const trackedFiles = new Set(
-  execFileSync('git', ['ls-files'], { cwd: ROOT, encoding: 'utf8' }).split('\n').map((x) => x.trim()).filter(Boolean),
+  execFileSync('git', ['ls-files'], { cwd: ROOT, encoding: 'utf8', maxBuffer: 32 * 1024 * 1024 }).split('\n').map((x) => x.trim()).filter(Boolean),
 );
 const redirectSources = new Set();
 const redirectsPath = join(ROOT, '_redirects');
