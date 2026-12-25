@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://family.8-ways.com';
 const SKIP_DIRS = new Set(['node_modules', 'templates', 'src', 'data', 'content', 'components', 'dist', 'reports', 'scripts', '.git', 'functions']);
-const REDIRECTED_ROUTES = new Set(['/pages/about.html', '/pages/contact.html', '/pages/reviews.html', '/pages/services.html']);
+const REDIRECTED_ROUTES = new Set(['/about-ba-wei/', '/pages/about.html', '/pages/contact.html', '/pages/reviews.html', '/pages/services.html']);
 const args = new Set(process.argv.slice(2));
 
 function walkHtml(dir = ROOT, output = []) {

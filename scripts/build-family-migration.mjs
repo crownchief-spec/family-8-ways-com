@@ -251,6 +251,7 @@ writeRoute('/themes', buildIndexPage('/themes', '主題分類', '依拍攝風格
 writeRoute('/client', renderPage(cfg, { title: '客戶分享頁說明｜小巴老師', description: '此頁不提供公開查詢，請使用攝影師提供的專屬連結。', canonical: `${siteUrl}/client/`, body: `<section class="container section"><h1 class="h1">客戶分享頁說明</h1><p class="muted">此頁不提供公開查詢。已預約客戶請使用攝影師提供的專屬連結進入合約確認與作品交件頁。</p><p class="muted">如找不到連結，請直接聯絡小巴老師補發。</p></section>`, ogImage: '/public/og-default.svg' }));
 
 const redirects = [
+  '/about-ba-wei /about/ 301', '/about-ba-wei/ /about/ 301',
   '/family-taipei /taiwan/taipei 301', '/family-studio /taiwan/studio 301', '/family-tamsui /taiwan/tamsui 301',
   '/family-taoyuan /taiwan/taoyuan 301', '/family-hsinchu /taiwan/hsinchu 301', '/family-taichung /taiwan/taichung 301',
   '/family-yilan /taiwan/yilan 301', '/family-penghu /taiwan/penghu 301', '/family-camping /taiwan/camping 301',

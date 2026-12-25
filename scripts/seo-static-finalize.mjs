@@ -27,8 +27,8 @@ const rel=relative(D,f).replaceAll('\\','/'),route=rel==='index.html'?'/':rel.en
  const o=overrides[route]||{},title=o.title||plain((h.match(/<title>([\s\S]*?)<\/title>/i)||[])[1])||cfg.brand;
  const h1=plain((h.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)||[])[1]||title),descriptionBase=o.description||meta(h,'description')||`${h1}，查看小巴老師的攝影作品與服務資訊。`;
  let description=descriptionBase;if(usedDescriptions.has(description))description=h1+'：'+description;usedDescriptions.add(description);
- const canonical=o.canonical||cfg.url+route;
- const noindex=o.noindex===true||meta(h,'robots').includes('noindex')||route==='/404.html'||/^\/(admin|clients?|family-contract|privacy)(\/|$)/.test(route);
+ const canonical=route==='/about-ba-wei/'?cfg.url+'/about/':o.canonical||cfg.url+route;
+ const noindex=route==='/about-ba-wei/'||o.noindex===true||meta(h,'robots').includes('noindex')||route==='/404.html'||/^\/(admin|clients?|family-contract|privacy)(\/|$)/.test(route);
  let image=o.ogImage||meta(h,'og:image');if(image.startsWith('/'))image=cfg.url+image;
  const oldImage=meta(h,'og:image'),isArticle=/^\/(articles|guides)\/[^/]+\/$/.test(route),type=isArticle?'article':'website';
  h=h.replace(/<title>[\s\S]*?<\/title>/i,`<title>${E(title)}</title>`);h=h.replace(/<html\b([^>]*)>/i,(_,a)=>`<html${a.replace(/\s+lang=["'][^"']*["']/i,'')} lang="zh-Hant-TW">`);
